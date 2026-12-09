@@ -5,9 +5,11 @@
   "installCommand": "npm install",
   "framework": "node",
   "regions": ["iad1"],
+  "outputDirectory": "public",
   "routes": [
     { "src": "/mcp", "dest": "/api/mcp" },
     { "src": "/mcp/", "dest": "/api/mcp" },
+    { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "/(.*)", "dest": "/index.html" }
   ],
   "headers": [
