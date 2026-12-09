@@ -1,5 +1,3 @@
-import { createServer } from 'http';
-
 const RPC_URL = process.env.ETH_CHAIN_RPC || 'http://localhost:8545';
 const PROTOCOL_URL = process.env.ETH_PROTOCOL_URL || 'http://localhost:3000';
 
