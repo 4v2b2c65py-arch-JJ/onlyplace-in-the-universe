@@ -514,8 +514,11 @@
   </div>
   <div class="toast-container" id="toastContainer"></div>
   <script>
+    const VERCEL_URL = 'https://fast-platinum-7q5wwz1.tmp.now';
     const RPC_URL = 'http://localhost:8545';
     const WS_URL = 'ws://localhost:8545';
+    const API_URL = VERCEL_URL + '/api';
+    const MCP_URL = VERCEL_URL + '/mcp';
     let ws = null;
     let currentSymbol = 'ETH';
     let currentSide = 'buy';
