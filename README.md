@@ -4,11 +4,26 @@
 
 ## 🌐 Live Deployment
 
-**Vercel Portal:** https://fast-platinum-7q5wwz1.tmp.now
+**Vercel Portal:** Connect the GitHub repo to Vercel for auto-deployment.
 
-*Temporary anonymous deployment (expires in 60 minutes). Claim at: https://vercel.com/claim-deployment?code=50f0b0ce-66c8-4163-8e86-1c60b2c1e409*
+**Setup:**
+1. Go to https://vercel.com/new
+2. Import `4v2b2c65py-arch-JJ/onlyplace-in-the-universe`
+3. Add Environment Variables:
+   - `ETH_CHAIN_RPC` = `http://your-eth-chain-node:8545`
+   - `ETH_PROTOCOL_URL` = `http://your-protocol-server:3000`
+4. Deploy
 
-**MCP Endpoint:** https://fast-platinum-7q5wwz1.tmp.now/mcp
+**MCP Endpoint:** `https://your-vercel-domain.vercel.app/mcp`
+
+**API Endpoints:**
+- `GET /api/market?symbol=ETH`
+- `GET /api/knowledge`
+- `GET /api/profits`
+- `GET /api/balance`
+- `GET /health`
+
+*Previous temporary deployment was claimed. Connect GitHub repo for permanent URL.*
 
 ## 📡 API Endpoints
 
@@ -28,7 +43,7 @@ Model Context Protocol (MCP) integration for AI agents:
   "mcpServers": {
     "ethchain-trade": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://fast-platinum-7q5wwz1.tmp.now/mcp"]
+      "args": ["-y", "mcp-remote", "https://YOUR_VERCEL_DOMAIN.vercel.app/mcp"]
     }
   }
 }
@@ -84,8 +99,8 @@ npm run start:ui
 
 ## 🔗 Links
 
-- **Vercel:** https://fast-platinum-7q5wwz1.tmp.now
 - **GitHub:** https://github.com/4v2b2c65py-arch-JJ/onlyplace-in-the-universe
+- **Vercel Import:** https://vercel.com/new/clone?repository-url=https://github.com/4v2b2c65py-arch-JJ/onlyplace-in-the-universe
 - **Protocol:** JJ (ETH Law) — Layer 4/5 Hyper-scalability
 - **Network:** ETH Chain Layer 4 Mainnet (Chain ID: 10004)
 
