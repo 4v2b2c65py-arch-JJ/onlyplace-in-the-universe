@@ -4,17 +4,9 @@
 
 ## 🌐 Live Deployment
 
-**Vercel Portal:** Connect the GitHub repo to Vercel for auto-deployment.
+**Vercel Portal:** https://onlyplace-in-the-universe-j0wvxki7r.vercel.app
 
-**Setup:**
-1. Go to https://vercel.com/new
-2. Import `4v2b2c65py-arch-JJ/onlyplace-in-the-universe`
-3. Add Environment Variables:
-   - `ETH_CHAIN_RPC` = `http://your-eth-chain-node:8545`
-   - `ETH_PROTOCOL_URL` = `http://your-protocol-server:3000`
-4. Deploy
-
-**MCP Endpoint:** `https://your-vercel-domain.vercel.app/mcp`
+**MCP Endpoint:** https://onlyplace-in-the-universe-j0wvxki7r.vercel.app/mcp
 
 **API Endpoints:**
 - `GET /api/market?symbol=ETH`
@@ -22,8 +14,6 @@
 - `GET /api/profits`
 - `GET /api/balance`
 - `GET /health`
-
-*Previous temporary deployment was claimed. Connect GitHub repo for permanent URL.*
 
 ## 📡 API Endpoints
 
@@ -43,7 +33,7 @@ Model Context Protocol (MCP) integration for AI agents:
   "mcpServers": {
     "ethchain-trade": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://YOUR_VERCEL_DOMAIN.vercel.app/mcp"]
+      "args": ["-y", "mcp-remote", "https://onlyplace-in-the-universe-j0wvxki7r.vercel.app/mcp"]
     }
   }
 }
@@ -99,6 +89,7 @@ npm run start:ui
 
 ## 🔗 Links
 
+- **Vercel:** https://onlyplace-in-the-universe-j0wvxki7r.vercel.app
 - **GitHub:** https://github.com/4v2b2c65py-arch-JJ/onlyplace-in-the-universe
 - **Vercel Import:** https://vercel.com/new/clone?repository-url=https://github.com/4v2b2c65py-arch-JJ/onlyplace-in-the-universe
 - **Protocol:** JJ (ETH Law) — Layer 4/5 Hyper-scalability
