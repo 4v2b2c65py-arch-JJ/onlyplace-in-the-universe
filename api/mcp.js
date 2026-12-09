@@ -135,13 +135,24 @@ function parseBody(req) {
   });
 }
 
+function json(res, statusCode, data) {
+  res.statusCode = statusCode;
+  res.setHeader('Content-Type', 'application/json');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.end(JSON.stringify(data));
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-  res.setHeader('Content-Type', 'application/json');
 
-  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 200;
+    return res.end();
+  }
 
   const url = new URL(req.url, `http://${req.headers.host}`);
   const path = url.pathname;
@@ -149,7 +160,7 @@ export default async function handler(req, res) {
   try {
     if (path === '/mcp' || path === '/mcp/') {
       if (req.method === 'GET') {
-        return res.json({
+        return json(res, 200, {
           name: 'ethchain-trade-hub',
           version: '1.0.0',
           protocol: 'mcp',
@@ -203,36 +214,36 @@ export default async function handler(req, res) {
           default:
             throw new Error(`Unknown method: ${method}`);
         }
-        return res.json({ jsonrpc: '2.0', result, id });
+        return json(res, 200, { jsonrpc: '2.0', result, id });
       }
     }
 
     if (path === '/api/market') {
       const symbol = url.searchParams.get('symbol') || 'ETH';
-      return res.json({ market: generateMarketData()[symbol], orderbook: generateOrderbook(symbol), trades: generateRecentTrades(symbol) });
+      return json(res, 200, { market: generateMarketData()[symbol], orderbook: generateOrderbook(symbol), trades: generateRecentTrades(symbol) });
     }
 
     if (path === '/api/knowledge') {
       updateKnowledge();
-      return res.json(knowledgeMetrics);
+      return json(res, 200, knowledgeMetrics);
     }
 
     if (path === '/api/profits') {
       updateProfits();
-      return res.json({ counters: profitCounters });
+      return json(res, 200, { counters: profitCounters });
     }
 
     if (path === '/api/balance') {
-      return res.json({ balances });
+      return json(res, 200, { balances });
     }
 
     if (path === '/health') {
       const chainId = await rpcCall('eth_chainId');
-      return res.json({ status: 'ok', chainId, rpc: RPC_URL, protocol: PROTOCOL_URL });
+      return json(res, 200, { status: 'ok', chainId, rpc: RPC_URL, protocol: PROTOCOL_URL });
     }
 
-    return res.status(404).json({ error: 'Not found' });
+    return json(res, 404, { error: 'Not found' });
   } catch (e) {
-    return res.status(500).json({ error: e.message });
+    return json(res, 500, { error: e.message });
   }
 }
