@@ -144,10 +144,6 @@ function json(res, statusCode, data) {
   res.end(JSON.stringify(data));
 }
 
-function normalizePath(path) {
-  return path.replace(/^\/api/, '').replace(/\/$/, '') || '/';
-}
-
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -159,13 +155,13 @@ export default async function handler(req, res) {
   }
 
   const url = new URL(req.url, `http://${req.headers.host}`);
-  const rawPath = url.pathname;
-  const path = normalizePath(rawPath);
+  const path = url.pathname;
 
-  console.log(`[Vercel Function] ${req.method} ${rawPath} -> ${path}`);
+  console.log(`[Vercel Function] ${req.method} ${path}`);
 
   try {
-    if (path === '/mcp' || path === '/mcp/') {
+    // MCP endpoint (both /mcp and /api/mcp)
+    if (path === '/mcp' || path === '/mcp/' || path === '/api/mcp' || path === '/api/mcp/') {
       if (req.method === 'GET') {
         return json(res, 200, {
           name: 'ethchain-trade-hub',
@@ -225,31 +221,33 @@ export default async function handler(req, res) {
       }
     }
 
-    if (path === '/market') {
+    // API endpoints (only at /api/mcp since that's where this function lives)
+    if (path === '/api/mcp/market' || path === '/api/market') {
       const symbol = url.searchParams.get('symbol') || 'ETH';
       return json(res, 200, { market: generateMarketData()[symbol], orderbook: generateOrderbook(symbol), trades: generateRecentTrades(symbol) });
     }
 
-    if (path === '/knowledge') {
+    if (path === '/api/mcp/knowledge' || path === '/api/knowledge') {
       updateKnowledge();
       return json(res, 200, knowledgeMetrics);
     }
 
-    if (path === '/profits') {
+    if (path === '/api/mcp/profits' || path === '/api/profits') {
       updateProfits();
       return json(res, 200, { counters: profitCounters });
     }
 
-    if (path === '/balance') {
+    if (path === '/api/mcp/balance' || path === '/api/balance') {
       return json(res, 200, { balances });
     }
 
-    if (path === '/health') {
+    if (path === '/api/mcp/health' || path === '/health') {
       const chainId = await rpcCall('eth_chainId');
       return json(res, 200, { status: 'ok', chainId, rpc: RPC_URL, protocol: PROTOCOL_URL });
     }
 
-    return json(res, 404, { error: 'Not found', path: rawPath, normalized: path });
+    // Not found - return 404 with path info for debugging
+    return json(res, 404, { error: 'Not found', path });
   } catch (e) {
     return json(res, 500, { error: e.message, stack: e.stack });
   }
