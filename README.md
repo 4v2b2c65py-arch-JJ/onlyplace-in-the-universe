@@ -4,7 +4,9 @@
 
 ## 🌐 Live Deployment
 
-**Vercel Portal:** https://onlyplace-in-the-universe.vercel.app
+**Vercel Portal:** https://fast-platinum-7q5wwz1.tmp.now
+
+*Temporary anonymous deployment (expires in 60 minutes). Claim at: https://vercel.com/claim-deployment?code=50f0b0ce-66c8-4163-8e86-1c60b2c1e409*
 
 ## 📡 API Endpoints
 
@@ -80,7 +82,7 @@ npm run start:ui
 
 ## 🔗 Links
 
-- **Vercel:** https://onlyplace-in-the-universe.vercel.app
+- **Vercel:** https://fast-platinum-7q5wwz1.tmp.now
 - **GitHub:** https://github.com/4v2b2c65py-arch-JJ/onlyplace-in-the-universe
 - **Protocol:** JJ (ETH Law) — Layer 4/5 Hyper-scalability
 - **Network:** ETH Chain Layer 4 Mainnet (Chain ID: 10004)
