@@ -8,7 +8,12 @@
   "routes": [
     { "src": "/mcp", "dest": "/api/mcp" },
     { "src": "/mcp/", "dest": "/api/mcp" },
-    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/api/market", "dest": "/api/mcp" },
+    { "src": "/api/knowledge", "dest": "/api/mcp" },
+    { "src": "/api/profits", "dest": "/api/mcp" },
+    { "src": "/api/balance", "dest": "/api/mcp" },
+    { "src": "/api/health", "dest": "/api/mcp" },
+    { "src": "/health", "dest": "/api/mcp" },
     { "src": "/(.*)", "dest": "/index.html" }
   ],
   "headers": [
