@@ -3,7 +3,7 @@
   "buildCommand": "npm run build",
   "devCommand": "npm run dev",
   "installCommand": "npm install",
-  "framework": "other",
+  "framework": "node",
   "regions": ["iad1"],
   "routes": [
     { "src": "/mcp", "dest": "/api/mcp" },
