@@ -8,6 +8,8 @@
 
 *Temporary anonymous deployment (expires in 60 minutes). Claim at: https://vercel.com/claim-deployment?code=50f0b0ce-66c8-4163-8e86-1c60b2c1e409*
 
+**MCP Endpoint:** https://fast-platinum-7q5wwz1.tmp.now/mcp
+
 ## 📡 API Endpoints
 
 The UI connects to the ETH Chain Layer 4 Mainnet via RPC:
@@ -26,7 +28,7 @@ Model Context Protocol (MCP) integration for AI agents:
   "mcpServers": {
     "ethchain-trade": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "http://localhost:3000/mcp"]
+      "args": ["-y", "mcp-remote", "https://fast-platinum-7q5wwz1.tmp.now/mcp"]
     }
   }
 }
