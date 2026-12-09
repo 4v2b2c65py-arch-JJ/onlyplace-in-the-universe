@@ -125,6 +125,16 @@ const mcpTools = {
   }
 };
 
+function parseBody(req) {
+  return new Promise((resolve) => {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try { resolve(body ? JSON.parse(body) : {}); } catch { resolve({}); }
+    });
+  });
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -149,7 +159,7 @@ export default async function handler(req, res) {
         });
       }
       if (req.method === 'POST') {
-        const body = req.body || await new Promise(r => { let d=''; req.on('data',c=>d+=c); req.on('end',()=>r(JSON.parse(d||'{}'))); });
+        const body = req.body || await parseBody(req);
         const { method, params, id } = body;
         
         let result;
